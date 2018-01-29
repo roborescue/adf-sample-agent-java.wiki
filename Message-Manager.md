@@ -27,3 +27,17 @@ Although every message and message type can be sent to every agent, some message
 Because of this distribution of messages, sample channel subscriber subscribes different channel for every agent type. The sample message coordinator module pushes messages to the correct channel based on the message type. For example, if we have a `RoadMessage` in the message list, we push this message to all types of agents' channels since all three types of agents listen that message type. Therefore, we decide on the channel of the message, based on the listeners of that message.
 
 Therefore, if you use the SampleChannelSubscriber and SampleMessageCoordinator modules, your code should work same way. However, if your team is running with scenario having more than one communication channel, the behavior of your code may change since the message manager will utilize that channel too.
+
+## Sample Channel Subscriber
+SampleChannelSubscriber module provides subscribe interface. Using that interface, you can subscribe any number of channels at any time. SampleChannelSubsciber module subscribes only once at the beginning of the simulation. The module first gets the number of channels that the agent can subscribe and choose an index based on the agent type. With this algorithm
+* if there is 1 radio channel, all the agents will subscribe to this channel, 
+* if there are 2 radio channels, FireBrigade, FireStation, AmbulanceTeam, and AmbulanceCentre will subscribe to first channel and PoliceForce and PoliceOffice will subscribe to the second channel.
+* if there are 3 radio channels, FireBrigade and FireStation will subscribe to the first channel, PoliceForce and PoliceOffice will subscribe to the second channel, and AmbulanceTeam, and AmbulanceCentre will subscribe to the third channel.
+
+If the agents can subscribe more than one channel, we first subscribe all different types of agents to the available channels, with the same order we assign remaining channels for the second or third channels. If we finished the available channels, we assign channels starting from the first one. For example, if there are 4 radio channels and the agents can subscribe to 2 channels, `FireBrigade` and `FireStation` will subscribe to the first and forth channel. `PoliceForce`, and `PoliceOffice` will subscribe to first and second channel. `AmbulanceCentre` and `AmbulanceTeam` will subscribe to second and third channel.
+The order of the assignment is as follows:
+1. `FireBrigade` / `FireStation`
+2. `PoliceForce` / `PoliceOffice`
+3. `AmbulanceTeam` / `AmbulanceCentre`
+
+For details refer to `SampleChannelSubscriber.getChannelNumber`
