@@ -1,6 +1,12 @@
 # Message Manager
 
-We extend the `MessageManager` module by using `ChannelSubscriber` and `MessageCoordinator` modules. `ChannelSubscriber` defines subscribe interface where the teams makes call to the `MessageManager.subscribeToChannels` method. `MessageCoordinator` defines coordinate interface. We changed the coordinate interface to fill the messages to the appropriate channels according to their priority.
+We extend the `MessageManager` module by using `ChannelSubscriber` and `MessageCoordinator` modules. `ChannelSubscriber` defines subscribe interface where the teams makes call to the `MessageManager.subscribeToChannels` method. `MessageCoordinator` defines coordinate interface. We changed the coordinate interface to fill the messages to the appropriate channels according to their priority. If you would like to add your own ChannelSubscriber and MessageCoordinator, you need to change the following configs:
+
+    MessageManager.PlatoonChannelSubscriber : adf.sample.module.comm.SampleChannelSubscriber
+    MessageManager.CenterChannelSubscriber : adf.sample.module.comm.SampleChannelSubscriber
+
+    MessageManager.PlatoonMessageCoordinator : adf.sample.module.comm.SampleMessageCoordinator
+    MessageManager.CenterMessageCoordinator : adf.sample.module.comm.SampleMessageCoordinator`
 
 ## ADF Communication
 ADF communication has 11 different type of agents that is exchanged between agents. These messages have two categories; information messages and command messages.
