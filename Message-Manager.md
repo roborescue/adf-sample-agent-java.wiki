@@ -6,7 +6,7 @@ We extend the `MessageManager` module by using `ChannelSubscriber` and `MessageC
 ADF communication has 11 different type of agents that is exchanged between agents. These messages have two categories; information messages and command messages.
 
 1. Information messages: `MessageBuilding`, `MessageCivilian`, `MessageRoad`, `MessageAmbulanceTeam`, `MessageFireBrigade`, `MessagePoliceForce`.
-2. Command messages: `CommandAmbulance`, `CommandFire`, `CommandPolice`, `CommandScout`, `MessageReport`.,,
+2. Command messages: `CommandAmbulance`, `CommandFire`, `CommandPolice`, `CommandScout`, `MessageReport`.
 
 The agents can send any message to any channel if the total number of messages sent to that channel does not exceed the bandwidth of the channel for that agent. However, the agents are limited by the number of channels they can subscribe according to the scenario. 
 
